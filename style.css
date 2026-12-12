@@ -1,0 +1,217 @@
+:root { --bg: #fff; --bg2: #f6f4f1; --card: #fff; --org: #f0501e; --red: #d4420f; --ink: #141414; --ink2: #3d3d3d; --mute: #6b6b6b; --hi: #c53a0c; --line: rgba(0,0,0,.07); --line2: rgba(0,0,0,.12); --wrap: 1120px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 16px/1.6 Barlow, Hind, system-ui, sans-serif; background: var(--bg); color: var(--ink); overflow-x: clip; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.big, h2 { font: 800 clamp(56px, 15vw, 128px)/.9 "Barlow Condensed", Impact, sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink); }
+h2 { font-size: clamp(40px, 10vw, 72px); }
+.sub { font: 600 20px/1.2 Barlow, sans-serif; color: var(--ink); margin: 6px 0 10px; }
+.mute { color: var(--mute); }
+
+/* orange slides (colour reference): white type, yellow highlight, faint grid */
+.org { position: relative; isolation: isolate; background: linear-gradient(150deg, #d4420f, #b9370b); --ink: #fff; --ink2: #fff; --mute: #fff; --hi: #fff; --line: rgba(255,255,255,.16); --line2: rgba(255,255,255,.3); color: #fff; }
+.org .grid-bg { z-index: -1; opacity: 1; }
+
+/* header */
+header { position: fixed; inset: 0 0 auto; z-index: 50; background: #fff; transition: background .3s, box-shadow .3s; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+header.scrolled { background: #ffffffee; backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line2); }
+.brand img { height: 44px; width: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; white-space: nowrap; }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 10px 30px -8px rgba(229,40,29,.7); }
+.org .btn-red { background: #fff; color: var(--red); box-shadow: 0 10px 30px -10px #0006; }
+.btn-wa { background: #25d366; color: #06301a; }
+.btn-sm { padding: 9px 14px; font-size: 14px; }
+
+/* faq (kit smooth-faq) */
+.faq h2 + div { margin-top: 24px; max-width: 760px; }
+.qa { border-bottom: 1px solid var(--line2); }
+.qa summary { padding: 18px 0; font-weight: 600; font-size: 17px; color: var(--ink); }
+.qa p { padding-bottom: 18px; color: var(--mute); }
+
+/* contact */
+.contact .wrap { display: grid; gap: 28px; }
+.info { list-style: none; display: grid; gap: 14px; margin-top: 20px; }
+.info li { display: flex; gap: 12px; }
+.info li > span:first-child { width: 22px; flex: none; }
+.map { width: 100%; height: 260px; border: 0; border-radius: 12px; margin-top: 20px; }
+form { background: var(--card); border: 1px solid var(--line2); border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
+form h3 { font: 800 30px "Barlow Condensed", sans-serif; text-transform: uppercase; color: var(--ink); }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--bg2); border: 1px solid #d9d9d9; border-radius: 8px; padding: 12px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); border-color: transparent; }
+
+footer { padding: 30px 0 90px; border-top: 1px solid var(--line2); font-size: 14px; color: var(--mute); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+.demo-note { text-align: center; font-size: 12px; color: #777; padding: 8px; background: var(--bg2); }
+/* Meta Safeway additions */
+[lang="hi"] { font-family: Hind, sans-serif; font-style: normal; }
+.marquee { background: #141414; color: #fff; font: 800 22px "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.marquee [lang="hi"] { color: var(--org); text-transform: none; font-size: 20px; }
+.sticky-call { display: none; }
+@media (max-width: 819px) {
+  .sticky-call { display: flex; position: fixed; left: 12px; right: 88px; bottom: 16px; z-index: 59; }
+  .demo-note { padding-bottom: 90px; }
+}
+
+/* ===== deck layout: every section is a rounded slide on a grey page (colour reference) ===== */
+body { background: #e9e7e4; }
+.slide { position: relative; width: min(1240px, 100% - 16px); margin: 10px auto; border-radius: 22px; background: #fff; padding: 0 0 clamp(44px, 6vw, 80px); }
+.slide:not(.org) .wrap { padding-top: 8px; }
+.slide.org { background: linear-gradient(150deg, #d4420f, #b9370b); }
+.meta-bar { display: flex; gap: 14px; align-items: center; padding: 16px clamp(16px, 3vw, 32px); margin-bottom: clamp(18px, 3vw, 36px); font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--line); }
+.meta-bar b { color: #fff; background: var(--red); padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: .06em; }
+.meta-bar i { margin-left: auto; font-style: normal; font-weight: 600; }
+.lead { margin-top: 12px; font-size: 18px; max-width: 600px; }
+h3 { font: 800 24px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: var(--ink); }
+nav { display: none; gap: 22px; font-weight: 600; font-size: 15px; }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--red); }
+
+/* hero: giant name, director in front, stats in the corners */
+.hero { margin-top: 74px; min-height: calc(100svh - 84px); overflow: clip; padding: 0 20px; display: grid; gap: 22px; align-content: end; }
+.hero { container-type: inline-size; }
+/* SAFEWAY is 3.32x its font size wide: 27% of the slide width fills ~90% of it on any screen */
+.hero-word { position: absolute; inset: 18px 0 auto; text-align: center; font: 800 27cqi/.8 "Barlow Condensed", Impact, sans-serif; color: #fff; letter-spacing: -.01em; z-index: 0; user-select: none; }
+.hero > :not(.hero-word):not(.grid-bg) { position: relative; z-index: 1; }
+.hero-l, .hero-r { display: grid; gap: 16px; align-content: end; }
+.kick { color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.hero h1 { font: 800 clamp(34px, 5vw, 52px)/.95 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.hero h1 em { font-style: normal; color: #ffe08a; } /* yellow on orange ~3.6:1: large text only */
+.stat { border-top: 1px solid #ffffff55; padding-top: 10px; }
+.stat strong { display: block; font: 800 clamp(34px, 4vw, 48px)/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.stat > span { font-size: 14px; font-weight: 600; }
+.hero-photo { justify-self: center; width: min(340px, 80vw); margin-top: 22vw; }
+.hero-photo img { width: 100%; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 60px -10px #0007; }
+.ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.ctas .btn { flex: 1 1 160px; }
+@media (max-width: 819px) {
+  .hero { padding-top: 0; }
+  .hero-l, .hero-r { order: -1; }
+  .hero-l { padding-top: calc(22cqi + 34px); }
+  .hero-photo { margin-top: 0; }
+  .hero-l, .hero-r { grid-template-columns: 1fr 1fr; }
+  .hero-l > :not(.stat), .hero-r > :not(.stat) { grid-column: 1 / -1; }
+}
+
+/* products: photo half + numbered list */
+.duo-in { display: grid; gap: 30px; padding: 0 clamp(16px, 3vw, 32px); align-items: center; }
+.lineup { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 3vw, 34px); min-height: 380px; padding: 30px 20px 26px; border-radius: 16px; background: linear-gradient(150deg, #fff1ea, #ffd9c7); --line: rgba(212,66,15,.12); }
+.lineup .grid-bg { z-index: -1; -webkit-mask-image: none; mask-image: none; opacity: 1; }
+.nums { list-style: none; display: grid; gap: 14px; margin-top: 24px; }
+.nums li { display: flex; gap: 14px; align-items: start; }
+.nums b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: var(--red); color: #fff; font: 800 18px "Barlow Condensed", sans-serif; }
+.nums p, .pcard p, .row4 p { font-size: 14px; color: var(--mute); }
+
+/* risks: struck-out pills (kit cross-out, recoloured for white) */
+.struck { margin-top: 26px; }
+.struck span { border-color: var(--line2); color: var(--ink2); font-weight: 600; background-color: transparent; }
+.punch { margin-top: 30px; font: 800 clamp(28px, 6vw, 48px)/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; max-width: 900px; }
+.punch b { color: var(--red); }
+
+/* service cards (reference slide 7) */
+.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 28px; }
+.pcard { display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 14px; border: 1px solid var(--line2); border-radius: 14px; }
+.pcard:hover { border-color: var(--org); }
+.pimg { height: 150px; display: grid; place-items: center; background: #f7f3f0; border-radius: 10px; margin-bottom: 6px; overflow: hidden; }
+.pimg img { max-height: 130px; width: auto; mix-blend-mode: multiply; }
+.pcard h3, .pcard p { padding-inline: 4px; }
+.pcard p { flex: 1; }
+.btn-line { margin-top: 6px; padding: 10px; background: var(--red); color: #fff; font-size: 14px; }
+
+/* orange statement (reference slide 4) */
+.statement { padding-top: clamp(44px, 6vw, 80px); overflow: clip; }
+.st-in { display: grid; gap: 30px; align-items: center; }
+.statement .big em { font-style: normal; color: #ffe08a; }
+.statement p { margin-top: 16px; max-width: 520px; font-size: 18px; }
+.pass { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 26px; }
+.pass li { border-top: 2px solid #fff; padding-top: 8px; font-weight: 600; font-size: 14px; }
+.pass b { display: block; font: 800 40px/1 "Barlow Condensed", sans-serif; }
+.st-img { justify-self: center; background: #fff; border-radius: 20px; padding: 22px; width: min(420px, 82vw); rotate: 3deg; box-shadow: 0 30px 60px -20px #0007; }
+.st-img img { width: 100%; }
+
+/* licences: flip cards (kit flip-card) */
+.flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 40vw), 1fr)); gap: 14px; margin-top: 28px; }
+.flip-in > div { min-height: 130px; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.lf { background: #f7f3f0; border: 1px solid var(--line2); }
+.lf b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; background: var(--red); color: #fff; font: 800 16px "Barlow Condensed", sans-serif; }
+.lb { background: var(--red); color: #fff; font-weight: 600; justify-content: center !important; }
+
+/* reviews: real rating as dots (kit dot-grid) */
+.rv-in { display: grid; gap: 30px; }
+.score { display: flex; align-items: center; gap: 14px; margin: 20px 0 16px; }
+.score strong { font: 800 88px/1 "Barlow Condensed", sans-serif; color: var(--red); }
+.score b { display: block; color: #f5a400; font-size: 22px; letter-spacing: 2px; }
+.score > span { font-weight: 600; }
+.waffle { grid-template-columns: repeat(19, 1fr); max-width: 460px; gap: 5px; }
+.waffle .d { background: var(--org); }
+.waffle .d.four { background: #ffc4ab; }
+.legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--mute); }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--org); }
+.legend i.four { background: #ffc4ab; margin-left: 10px; }
+.quotes { display: grid; gap: 12px; align-content: start; }
+blockquote { background: #f7f3f0; border-left: 4px solid var(--org); border-radius: 10px; padding: 18px 20px; font-size: 16px; }
+blockquote::before { content: "★★★★★"; display: block; color: #f5a400; letter-spacing: 2px; margin-bottom: 6px; }
+blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 14px; color: var(--mute); }
+
+/* how it works: a plain numbered row */
+.row4 { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 28px; }
+.row4 li { border-top: 3px solid var(--org); padding-top: 12px; }
+.row4 b { font: 800 44px/1 "Barlow Condensed", sans-serif; color: var(--red); }
+.row4 h3 { margin: 6px 0 4px; }
+
+/* contact: orange half, white form (reference slide 5) */
+.contact { padding-top: clamp(44px, 6vw, 80px); }
+.contact .info a { color: #fff; }
+.contact form .btn-red { background: var(--red); color: #fff; }
+.contact form { color: var(--ink); --ink: #141414; --mute: #6b6b6b; box-shadow: 0 30px 60px -20px #0006; }
+footer .wrap { align-items: center; }
+footer img { height: 40px; width: auto; }
+
+@media (min-width: 820px) {
+  nav { display: flex; }
+  .hero { grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: end; gap: 36px; padding: 0 32px; }
+  .hero-l, .hero-r { padding-bottom: 36px; }
+  .hero-photo { margin-top: max(16cqi, 150px); }
+  .duo-in { grid-template-columns: 1fr 1fr; }
+  .st-in { grid-template-columns: 1.4fr 1fr; }
+  .rv-in { grid-template-columns: 1fr 1.1fr; }
+  .contact .wrap { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+
+/* ===== motion pass 2 ===== */
+/* size lineup: 9 kg tallest; cylinders rise in one after another (kit screen-rise stands the panel up) */
+.ln { display: grid; justify-items: center; gap: 8px; }
+.ln img { width: auto; filter: drop-shadow(0 18px 16px #0003); }
+.ln4 img { height: clamp(120px, 17vw, 175px); }
+.ln6 img { height: clamp(150px, 21vw, 220px); }
+.ln9 img { height: clamp(190px, 27vw, 280px); }
+.ln figcaption { font: 800 clamp(22px, 3vw, 30px)/1 "Barlow Condensed", sans-serif; color: var(--red); padding: 4px 12px; border-radius: 99px; background: #fff; }
+.ln[data-reveal] { transform: translateY(60px) scale(.85); transform-origin: 50% 100%; }
+.ln[data-reveal].in { transform: none; }
+
+/* hero: letters of SAFEWAY rise one by one */
+.hero-word { overflow: clip; }
+.hero-word span { display: inline-block; translate: 0 105%; animation: letterUp 1s var(--ease) forwards; animation-delay: calc(.15s + var(--i) * .07s); }
+@keyframes letterUp { to { translate: 0 0; } }
+
+/* statement slide: kit fire-embers + grid-floor on orange */
+.statement .grid-floor { --floor: rgba(255,255,255,.28); height: 45%; }
+.statement .wrap { position: relative; z-index: 1; }
+
+.fx-cursor { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* slides grow into place as they scroll in, like a deck advancing */
+    .slide:not(.hero) { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes slideIn { from { scale: .9; opacity: .3; border-radius: 48px; } }
+    /* hero: name drifts up slower than the page, photo a little faster */
+    .hero-word { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+    @keyframes drift { to { translate: 0 22vh; opacity: .35; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hero-word span { animation: none; translate: none; } .ln[data-reveal] { transform: none; } }
